@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-22T03:54:03.815159+00:00",
+  "timestamp": "2026-11-29T04:25:40.275615+00:00",
   "repo": "ietf-wg-spice/draft-ietf-spice-sd-cwt",
   "labels": [
     {
@@ -5771,6 +5771,24 @@
       "createdAt": "2026-10-11T08:04:34Z",
       "updatedAt": "2026-10-12T13:10:42Z",
       "closedAt": "2026-10-12T13:10:42Z",
+      "comments": []
+    },
+    {
+      "number": 305,
+      "id": "I_kwDOMm_Q2s8AAAABjFW0qQ",
+      "title": "Terminology issue from Gemini review",
+      "url": "https://github.com/ietf-wg-spice/draft-ietf-spice-sd-cwt/issues/305",
+      "state": "OPEN",
+      "author": "rohanmahy",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [
+        "author-discuss"
+      ],
+      "body": "### D1. Terminology and Data-Model Ambiguity in Section 2 (Criteria 3.1.1 & 3.1.2 \u2014 Clarity & Interoperability)\n\n- Salted Disclosed Claim definition is overly narrow and circular: Section 2 defines a Salted Disclosed Claimas \"A salted claim included in the unprotected header of an SD-CWT.\" However, as shown in Figure 2 (Section 3), during Issuance (Section 6) the Issuer generates and delivers all Salted Disclosed Claims to the Holder, and in Section 12 they may be carried as AEAD-encrypted disclosures (sd_aead_encrypted_claims). Defining the construct solely by where the Holder later places selected items during presentation makes references to it in Section 6 and Section 12 ambiguous. Define it by its data structure (e.g., a definite-length CBOR array [salt, value] or [salt, key, value]) and separately specify its transport in sd_claims.\n\n- Presented Disclosed Claims Set vs. Redacted Claim Key / Element: Section 2 defines Redacted Claim Keyand Redacted Claim Element as hash digests (\"The hash of a claim redacted from a map...\" / \"The hash of an element redacted from an array...\"), and then defines Presented Disclosed Claims Set as \"The CBOR map containing zero or more Redacted Claim Keys or Redacted Claim Elements.\" A CBOR map requires key-value pairs, not bare hash digests. Align the terminology so it is unambiguous whether the object is a map, an array of Salted Disclosed Claims, or a map keyed by digest.\n\n@OR13 @henkbirkholz ",
+      "createdAt": "2026-11-27T15:28:12Z",
+      "updatedAt": "2026-11-27T15:28:12Z",
+      "closedAt": null,
       "comments": []
     }
   ],
@@ -23056,6 +23074,46 @@
       },
       "comments": [],
       "reviews": []
+    },
+    {
+      "number": 304,
+      "id": "PR_kwDOMm_Q2s8AAAABSY9ThA",
+      "title": "Incorporate AD comments and some Gemini review comments",
+      "url": "https://github.com/ietf-wg-spice/draft-ietf-spice-sd-cwt/pull/304",
+      "state": "OPEN",
+      "author": "rohanmahy",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Address comments from AD review and some comments from Gemini review",
+      "createdAt": "2026-11-27T15:25:16Z",
+      "updatedAt": "2026-11-27T15:58:17Z",
+      "baseRepository": "ietf-wg-spice/draft-ietf-spice-sd-cwt",
+      "baseRefName": "main",
+      "baseRefOid": "da295e67beb265730ae0e53933b75881a6fa7ce9",
+      "headRepository": "ietf-wg-spice/draft-ietf-spice-sd-cwt",
+      "headRefName": "ad-review",
+      "headRefOid": "2b25fa09a0dece961b759bfe761f4572f8a45aad",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOMm_Q2s8AAAABawhuMA",
+          "commit": {
+            "abbreviatedOid": "2b25fa0"
+          },
+          "author": "OR13",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-11-27T15:58:17Z",
+          "updatedAt": "2026-11-27T15:58:17Z",
+          "comments": []
+        }
+      ]
     }
   ]
 }
