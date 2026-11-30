@@ -188,26 +188,29 @@ Verifier:
 : An entity that validates a Partial or Full Disclosure by a Holder.
 
 Salted Disclosed Claim:
-: A salted claim included in the unprotected header of an SD-CWT.
+: A disclosure encoded as a CBOR byte string containing a definite-length CBOR array: `[salt, value, key]` for a map entry or `[salt, value]` for an array element (see {{blinded-claims}}).
+A decoy disclosure contains only `[salt]` (see {{decoys}}).
+Plaintext disclosures are carried in the `sd_claims` unprotected header parameter; encrypted disclosures are carried in `sd_aead_encrypted_claims` as described in {{encrypted-disclosures}}.
 
 Redacted Claim Hash:
 : A hash digest of a Salted Disclosed Claim.
 
 Redacted Claim:
-: Any Redacted Claim Key or Redacted Claim Element that has been replaced in the
-CWT payload by a Redacted Claim Hash.
+: A map entry or array element represented in the CWT payload by a Redacted Claim Key or Redacted Claim Element, respectively.
 
 Non-redacted Claim:
 : A claim that was not replaced by the Issuer with a Redacted Claim Hash in the SD-CWT.
 
 Redacted Claim Key:
-: The hash of a claim redacted from a map data structure.
+: A Redacted Claim Hash representing a removed map entry, carried in the array under the `redacted_claim_keys` map key at the same level (see {{blinded-claims}}).
 
 Redacted Claim Element:
-: The hash of an element redacted from an array data structure.
+: A Redacted Claim Hash wrapped in CBOR tag 60, replacing an array element (see {{blinded-claims}}).
 
 Presented Disclosed Claims Set:
-: The CBOR map containing zero or more Redacted Claim Keys or Redacted Claim Elements.
+: The CBOR map in the payload of the presented SD-CWT, before disclosure processing.
+It contains non-redacted claims and zero or more Redacted Claim Keys or Redacted Claim Elements, including in nested maps and arrays.
+It is distinct from the disclosure array in `sd_claims` and from the Digest To Disclosed Claim Map used by the sample disclosure matching algorithm.
 
 Validated Disclosed Claims Set:
 : The CBOR map containing all non-redacted claims that were signed by the Issuer and all selectively disclosed claims presented by the Holder; omitting all undisclosed instances of Redacted Claim Keys and Redacted Claim Element claims that are present in the original SD-CWT.
