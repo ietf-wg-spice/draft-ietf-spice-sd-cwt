@@ -5,11 +5,11 @@
 Secure Patterns for Internet CrEdentials                      M. Prorock
 Internet-Draft                                                  mesur.io
 Intended status: Standards Track                               O. Steele
-Expires: 23 May 2027                                        Tradeverifyd
+Expires: 3 June 2027                                        Tradeverifyd
                                                              H. Birkholz
                                                           Fraunhofer SIT
                                                                  R. Mahy
-                                                        19 November 2026
+                                                        30 November 2026
 
 
              Selective Disclosure CBOR Web Tokens (SD-CWT)
@@ -55,7 +55,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 23 May 2027.
+   This Internet-Draft will expire on 3 June 2027.
 
 Copyright Notice
 
@@ -865,8 +865,8 @@ Issuer                           Holder                         Verifier
    were made in the interest of more robustness.
 
       Variability in serialization can also be exploited to impact
-      privacy.  See Section 16 for more details on the privacy impact of
-      serialization and profiling.
+      privacy.  See Section 15.2 for more details on the privacy impact
+      of serialization and profiling.
 
 5.1.  Definite Length CBOR Required
 
@@ -892,9 +892,9 @@ Issuer                           Holder                         Verifier
       represent infinite values.
 
    As IEEE double-precision floating point numbers smaller than -(2^53)
-   and larger than 2^53 are no longer as precise as CBOR integers, use
-   of floating point numbers smaller than -(2^53) and larger than 2^53
-   is FORBIDDEN.
+   and larger than 2^53 are no longer as precise as CBOR integers,
+   implementations MUST NOT encode or accept floating point numbers
+   smaller than -(2^53) or larger than 2^53.
 
 5.3.  Allowed types of CBOR map keys
 
@@ -1083,6 +1083,9 @@ Issuer                           Holder                         Verifier
    Redacted tag (see Section 11.1).  Map keys and their To Be Redacted
    tagged verison are considered duplicate map keys for the purposes of
    this specification.
+
+   Implementations receiving map keys violating either of these
+   provisions MUST reject the entire KBT or SD-CWT.
 
    For example, if the map below is contained inside a payload, it is
    invalid because the map key 500 and the map key 58(500) cannot both
@@ -1389,8 +1392,10 @@ Issuer                           Holder                         Verifier
    disclose none, some, or all of its Redacted Claims.  If the Holder
    wishes to disclose any Redacted Claims, it includes that subset of
    its Salted Disclosed Claims in the sd_claims header parameter of the
-   unprotected header.  If there is nothing to be disclosed, the
-   sd_claims header parameter is omitted.
+   unprotected header.  (The Holder presents the exact byte string of
+   each presented Salted Disclosed Claim, otherwise the hash will not
+   match.)  If there is nothing to be disclosed, the sd_claims header
+   parameter is omitted.
 
    The Holder has flexibility in determining the order of disclosures
    when making presentations.  The order can be sorted, randomized, or
@@ -1871,16 +1876,19 @@ Issuer                           Holder                         Verifier
 
 12.1.  AEAD Encrypted Disclosures Mechanism
 
-   This section defines two new COSE Header Parameters.  If present in
-   the unprotected headers, the first header parameter (sd_aead)
-   specifies an Authenticated Encryption with Additional Data (AEAD)
-   algorithm [RFC5116] registered in the IANA AEAD Algorithms registry
+   This section defines two new COSE Header Parameters.  If present, the
+   first header parameter (sd_aead) specifies an Authenticated
+   Encryption with Additional Data (AEAD) algorithm [RFC5116] registered
+   in the IANA AEAD Algorithms registry
    (https://www.iana.org/assignments/aead-parameters/aead-
    parameters.xhtml) . (Guidance on specific algorithms is discussed in
    Section 16.9.)  The second header parameter
    (sd_aead_encrypted_claims), if present, contains a non-empty list of
-   AEAD encrypted disclosures.  Taking the first example disclosure from
-   Figure 6:
+   AEAD encrypted disclosures.  Both parameters are provided by the
+   Holder.  As such, they can only appear in the unprotected headers of
+   an SD-CWT inside a KBT.
+
+   Taking the first example disclosure from Figure 6:
 
            <<[
                /salt/   h'bae611067bb823486797da1ebbb52f83',
@@ -1904,6 +1912,10 @@ Issuer                           Holder                         Verifier
    Optionally an AEAD key context MAY be added to the array.  The key
    context can be an unsigned integer, a text string, or a byte string
    of the COSE Key Thumbprint ([RFC9679]) of the decryption key.
+
+      The key context is similar to an audience in that its purpose is
+      only to distinguish which of multiple keys to use.  It has no
+      cryptographic significance.
 
    The resulting array is placed in the sd_aead_encrypted_claims header
    parameter in the unprotected headers of the SD-CWT.
@@ -2542,16 +2554,14 @@ Issuer                           Holder                         Verifier
        when decryption fails makes troubleshooting easier, and error
        handling more straightforward to implement.
 
-   3.  The amount of time
-
-   4.  In the target environments (ex: RATS), the performance penalty of
+   3.  In the target environments (ex: RATS), the performance penalty of
        using authenticated encryption is minor compared the other
        cryptographic operations already in use in those environments.
        Reuse of cryptographic algorithms compatible with existing
        profiles and cipher suites was considered more important than the
        performance gain of using unauthenticated encryption.
 
-   5.  If desired by the community, it is possible to add an
+   4.  If desired by the community, it is possible to add an
        unauthenticated encryption mode (with appropriate guidance) as a
        future extension.
 

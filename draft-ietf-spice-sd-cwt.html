@@ -1051,7 +1051,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Prorock, et al.</td>
-<td class="center">Expires 23 May 2027</td>
+<td class="center">Expires 3 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1064,12 +1064,12 @@ svg {
 <dd class="internet-draft">draft-ietf-spice-sd-cwt-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-11-19" class="published">19 November 2026</time>
+<time datetime="2026-11-30" class="published">30 November 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-05-23">23 May 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-03">3 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1131,7 +1131,7 @@ The approach is inspired by the Selective Disclosure JSON Web Token (SD-JWT), wi
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 23 May 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 3 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -2368,7 +2368,7 @@ Some of these changes are necessary to enable the new functionality of SD-CWT, w
 <ul class="normal ulEmpty">
 <li class="normal ulEmpty" id="section-5-2.1">
           <p id="section-5-2.1.1">Variability in serialization can also be exploited to impact privacy.
-See <a href="#security" class="auto internal xref">Section 16</a> for more details on the privacy impact of serialization and profiling.<a href="#section-5-2.1.1" class="pilcrow">¶</a></p>
+See <a href="#determinism" class="auto internal xref">Section 15.2</a> for more details on the privacy impact of serialization and profiling.<a href="#section-5-2.1.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 <div id="definite-length-cbor-required">
@@ -2396,7 +2396,7 @@ CBOR (both <span>[<a href="#RFC7049" class="cite xref">RFC7049</a>]</span> and <
 Neither JSON <span>[<a href="#RFC8259" class="cite xref">RFC8259</a>]</span> nor JWT <span>[<a href="#RFC7519" class="cite xref">RFC7519</a>]</span> can represent infinite values.<a href="#section-5.2-2.1.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-5.2-3">As IEEE double-precision floating point numbers smaller than -(2^53) and larger than 2^53 are no longer as precise as CBOR integers, use of floating point numbers smaller than -(2^53) and larger than 2^53 is FORBIDDEN.<a href="#section-5.2-3" class="pilcrow">¶</a></p>
+<p id="section-5.2-3">As IEEE double-precision floating point numbers smaller than -(2^53) and larger than 2^53 are no longer as precise as CBOR integers, implementations <span class="bcp14">MUST NOT</span> encode or accept floating point numbers smaller than -(2^53) or larger than 2^53.<a href="#section-5.2-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="allowed-types-of-cbor-map-keys">
@@ -2604,10 +2604,11 @@ This applies to any map anywhere in an SD-CWT or a KBT.<a href="#section-5.4-1" 
         </ul>
 <p id="section-5.4-3">Likewise, a single SD-CWT Claims Set <span class="bcp14">MUST NOT</span> contain a map (at any level of depth) with both a map key <code>k</code>, and <code>k</code> tagged with the To Be Redacted tag (see <a href="#tbr-tag" class="auto internal xref">Section 11.1</a>).
 Map keys and their To Be Redacted tagged verison are considered duplicate map keys for the purposes of this specification.<a href="#section-5.4-3" class="pilcrow">¶</a></p>
-<p id="section-5.4-4">For example, if the map below is contained inside a payload, it is invalid because the map key 500 and the map key 58(500) cannot both be present.<a href="#section-5.4-4" class="pilcrow">¶</a></p>
+<p id="section-5.4-4">Implementations receiving map keys violating either of these provisions <span class="bcp14">MUST</span> reject the entire KBT or SD-CWT.<a href="#section-5.4-4" class="pilcrow">¶</a></p>
+<p id="section-5.4-5">For example, if the map below is contained inside a payload, it is invalid because the map key 500 and the map key 58(500) cannot both be present.<a href="#section-5.4-5" class="pilcrow">¶</a></p>
 <span id="name-edn-example-considered-a-du"></span><div id="edn-duplicate-map-key">
 <figure id="figure-15">
-          <div class="lang-cbor-diag sourcecode" id="section-5.4-5.1">
+          <div class="lang-cbor-diag sourcecode" id="section-5.4-6.1">
 <pre>
 {
   500: "ABCD-123456",     # map key 500
@@ -2965,6 +2966,7 @@ When there are no Redacted Claims left anywhere in the document, and no Salted D
 <p id="section-8-1">When issuing an SD-CWT to a Holder, the Issuer includes all the Salted Disclosed Claims in the unprotected header.<a href="#section-8-1" class="pilcrow">¶</a></p>
 <p id="section-8-2">By contrast, when a Holder presents an SD-CWT to a Verifier, it can disclose none, some, or all of its Redacted Claims.
 If the Holder wishes to disclose any Redacted Claims, it includes that subset of its Salted Disclosed Claims in the <code>sd_claims</code> header parameter of the unprotected header.
+(The Holder presents the exact byte string of each presented Salted Disclosed Claim, otherwise the hash will not match.)
 If there is nothing to be disclosed, the <code>sd_claims</code> header parameter is omitted.<a href="#section-8-2" class="pilcrow">¶</a></p>
 <p id="section-8-3">The Holder has flexibility in determining the order of disclosures when making presentations.
 The order can be sorted, randomized, or optimized for performance based on the Holder's needs.<a href="#section-8-3" class="pilcrow">¶</a></p>
@@ -3459,13 +3461,14 @@ The Holder finally signs the KBT containing all intended disclosures of either t
 <a href="#section-12.1" class="section-number selfRef">12.1. </a><a href="#name-aead-encrypted-disclosures-" class="section-name selfRef">AEAD Encrypted Disclosures Mechanism</a>
         </h3>
 <p id="section-12.1-1">This section defines two new COSE Header Parameters.
-If present in the unprotected headers, the first header parameter (<code>sd_aead</code>) specifies an Authenticated Encryption with Additional Data (AEAD) algorithm <span>[<a href="#RFC5116" class="cite xref">RFC5116</a>]</span> registered in the <a href="https://www.iana.org/assignments/aead-parameters/aead-parameters.xhtml">IANA AEAD Algorithms registry</a> .
+If present, the first header parameter (<code>sd_aead</code>) specifies an Authenticated Encryption with Additional Data (AEAD) algorithm <span>[<a href="#RFC5116" class="cite xref">RFC5116</a>]</span> registered in the <a href="https://www.iana.org/assignments/aead-parameters/aead-parameters.xhtml">IANA AEAD Algorithms registry</a> .
 (Guidance on specific algorithms is discussed in <a href="#aead-choice" class="auto internal xref">Section 16.9</a>.)
 The second header parameter (<code>sd_aead_encrypted_claims</code>), if present, contains a non-empty list of AEAD encrypted disclosures.
-Taking the first example disclosure from <a href="#first-disclosure" class="auto internal xref">Figure 6</a>:<a href="#section-12.1-1" class="pilcrow">¶</a></p>
+Both parameters are provided by the Holder. As such, they can only appear in the unprotected headers of an SD-CWT inside a KBT.<a href="#section-12.1-1" class="pilcrow">¶</a></p>
+<p id="section-12.1-2">Taking the first example disclosure from <a href="#first-disclosure" class="auto internal xref">Figure 6</a>:<a href="#section-12.1-2" class="pilcrow">¶</a></p>
 <span id="name-edn-example-of-plaintext-di"></span><div id="edn-aead-disclosure">
 <figure id="figure-23">
-          <div class="lang-cbor-diag sourcecode" id="section-12.1-2.1">
+          <div class="lang-cbor-diag sourcecode" id="section-12.1-3.1">
 <pre>
         &lt;&lt;[
             /salt/   h'bae611067bb823486797da1ebbb52f83',
@@ -3478,26 +3481,31 @@ Taking the first example disclosure from <a href="#first-disclosure" class="auto
 <a href="#name-edn-example-of-plaintext-di" class="selfRef">EDN example of plaintext disclosure</a>
           </figcaption></figure>
 </div>
-<p id="section-12.1-3">The corresponding bstr is encrypted with an AEAD algorithm <span>[<a href="#RFC5116" class="cite xref">RFC5116</a>]</span>.
+<p id="section-12.1-4">The corresponding bstr is encrypted with an AEAD algorithm <span>[<a href="#RFC5116" class="cite xref">RFC5116</a>]</span>.
 If present, the algorithm of the <code>sd_aead</code> unprotected header field is used, or AEAD_AES_128_GCM if no algorithm was specified.
 The bstr is encrypted with a unique, random nonce of N_MIN octets.
 The associated (authenticated) data <code>A</code> is zero-length.
 The AEAD ciphertext consists of its encryption algorithm's ciphertext and its authentication tag.
 (For example, in AEAD_AES_128_GCM the authentication tag is 16 octets.)
-The nonce (<code>nonce</code>), the encryption algorithm's ciphertext (<code>ciphertext</code>) and authentication tag (<code>tag</code>) are put in an array.<a href="#section-12.1-3" class="pilcrow">¶</a></p>
-<p id="section-12.1-4">Optionally an AEAD key context <span class="bcp14">MAY</span> be added to the array.
-The key context can be an unsigned integer, a text string, or a byte string of the COSE Key Thumbprint (<span>[<a href="#RFC9679" class="cite xref">RFC9679</a>]</span>) of the decryption key.<a href="#section-12.1-4" class="pilcrow">¶</a></p>
-<p id="section-12.1-5">The resulting array is placed in the <code>sd_aead_encrypted_claims</code> header parameter in the unprotected headers of the SD-CWT.<a href="#section-12.1-5" class="pilcrow">¶</a></p>
-<p id="section-12.1-6">Given the AEAD encryption key (in hexadecimal):<a href="#section-12.1-6" class="pilcrow">¶</a></p>
-<div class="alignLeft art-text artwork" id="section-12.1-7">
+The nonce (<code>nonce</code>), the encryption algorithm's ciphertext (<code>ciphertext</code>) and authentication tag (<code>tag</code>) are put in an array.<a href="#section-12.1-4" class="pilcrow">¶</a></p>
+<p id="section-12.1-5">Optionally an AEAD key context <span class="bcp14">MAY</span> be added to the array.
+The key context can be an unsigned integer, a text string, or a byte string of the COSE Key Thumbprint (<span>[<a href="#RFC9679" class="cite xref">RFC9679</a>]</span>) of the decryption key.<a href="#section-12.1-5" class="pilcrow">¶</a></p>
+<ul class="normal ulEmpty">
+<li class="normal ulEmpty" id="section-12.1-6.1">
+            <p id="section-12.1-6.1.1">The key context is similar to an audience in that its purpose is only to distinguish which of multiple keys to use. It has no cryptographic significance.<a href="#section-12.1-6.1.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+<p id="section-12.1-7">The resulting array is placed in the <code>sd_aead_encrypted_claims</code> header parameter in the unprotected headers of the SD-CWT.<a href="#section-12.1-7" class="pilcrow">¶</a></p>
+<p id="section-12.1-8">Given the AEAD encryption key (in hexadecimal):<a href="#section-12.1-8" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-12.1-9">
 <pre>
 a061c27a3273721e210d031863ad81b6
-</pre><a href="#section-12.1-7" class="pilcrow">¶</a>
+</pre><a href="#section-12.1-9" class="pilcrow">¶</a>
 </div>
-<p id="section-12.1-8">A valid AEAD encrypted disclosure for that first disclosure is:<a href="#section-12.1-8" class="pilcrow">¶</a></p>
+<p id="section-12.1-10">A valid AEAD encrypted disclosure for that first disclosure is:<a href="#section-12.1-10" class="pilcrow">¶</a></p>
 <span id="name-edn-example-of-an-aead-encr"></span><div id="edn-aead-claim">
 <figure id="figure-24">
-          <div class="lang-cbor-diag sourcecode" id="section-12.1-9.1">
+          <div class="lang-cbor-diag sourcecode" id="section-12.1-11.1">
 <pre>
 / sd_aead_encrypted_claims / 171 : [ / AEAD encrypted disclosures /
 [
@@ -3515,19 +3523,19 @@ a061c27a3273721e210d031863ad81b6
 <a href="#name-edn-example-of-an-aead-encr" class="selfRef">EDN Example of an AEAD Encrypted Disclosure</a>
           </figcaption></figure>
 </div>
-<p id="section-12.1-10">The Redacted Claim Hash is still over the unencrypted disclosure.
-The receiver of an AEAD encrypted disclosure determines the appropriate decryption key by local configuration, using the <code>aead-key-context</code> if present, or by looking up the nonce or authentication tag.<a href="#section-12.1-10" class="pilcrow">¶</a></p>
+<p id="section-12.1-12">The Redacted Claim Hash is still over the unencrypted disclosure.
+The receiver of an AEAD encrypted disclosure determines the appropriate decryption key by local configuration, using the <code>aead-key-context</code> if present, or by looking up the nonce or authentication tag.<a href="#section-12.1-12" class="pilcrow">¶</a></p>
 <ul class="normal ulEmpty">
-<li class="normal ulEmpty" id="section-12.1-11.1">
-            <p id="section-12.1-11.1.1">Which key determination mechanism to use is the responsibility of the relevant profile or enclosing protocol.<a href="#section-12.1-11.1.1" class="pilcrow">¶</a></p>
+<li class="normal ulEmpty" id="section-12.1-13.1">
+            <p id="section-12.1-13.1.1">Which key determination mechanism to use is the responsibility of the relevant profile or enclosing protocol.<a href="#section-12.1-13.1.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-12.1-12">If the Verifier is able to decrypt and verify an encrypted disclosure, the decrypted disclosure is then processed as if it were in the <code>sd_claims</code> header parameter in the unprotected headers of the SD-CWT.<a href="#section-12.1-12" class="pilcrow">¶</a></p>
-<p id="section-12.1-13">Details of key management are left to profiles of the specific protocols that make use of AEAD encrypted disclosures.<a href="#section-12.1-13" class="pilcrow">¶</a></p>
-<p id="section-12.1-14">The CDDL for AEAD encrypted disclosures is below.<a href="#section-12.1-14" class="pilcrow">¶</a></p>
+<p id="section-12.1-14">If the Verifier is able to decrypt and verify an encrypted disclosure, the decrypted disclosure is then processed as if it were in the <code>sd_claims</code> header parameter in the unprotected headers of the SD-CWT.<a href="#section-12.1-14" class="pilcrow">¶</a></p>
+<p id="section-12.1-15">Details of key management are left to profiles of the specific protocols that make use of AEAD encrypted disclosures.<a href="#section-12.1-15" class="pilcrow">¶</a></p>
+<p id="section-12.1-16">The CDDL for AEAD encrypted disclosures is below.<a href="#section-12.1-16" class="pilcrow">¶</a></p>
 <span id="name-cddl-describing-syntax-of-a"></span><div id="cddl-aead">
 <figure id="figure-25">
-          <div class="lang-cddl sourcecode" id="section-12.1-15.1">
+          <div class="lang-cddl sourcecode" id="section-12.1-17.1">
 <pre>
 aead-encrypted-array = [ +aead-encrypted ]
 aead-encrypted = [
@@ -3546,8 +3554,8 @@ thumbprint = bstr    ; a COSE key thumprint
           </figcaption></figure>
 </div>
 <ul class="normal ulEmpty">
-<li class="normal ulEmpty" id="section-12.1-16.1">
-            <p id="section-12.1-16.1.1">Note: Because the encryption algorithm is in a registry that contains only AEAD algorithms, an attacker cannot replace the algorithm or the message, without a decryption verification failure.<a href="#section-12.1-16.1.1" class="pilcrow">¶</a></p>
+<li class="normal ulEmpty" id="section-12.1-18.1">
+            <p id="section-12.1-18.1.1">Note: Because the encryption algorithm is in a registry that contains only AEAD algorithms, an attacker cannot replace the algorithm or the message, without a decryption verification failure.<a href="#section-12.1-18.1.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
@@ -4112,14 +4120,11 @@ It also prevents the Verifier from keeping state for encrypted disclosures that 
 Knowing exactly when decryption fails makes troubleshooting easier, and error handling more straightforward to implement.<a href="#section-16.8-2.2.1" class="pilcrow">¶</a></p>
 </li>
           <li id="section-16.8-2.3">
-            <p id="section-16.8-2.3.1">The amount of time<a href="#section-16.8-2.3.1" class="pilcrow">¶</a></p>
+            <p id="section-16.8-2.3.1">In the target environments (ex: RATS), the performance penalty of using authenticated encryption is minor compared the other cryptographic operations already in use in those environments.
+Reuse of cryptographic algorithms compatible with existing profiles and cipher suites was considered more important than the performance gain of using unauthenticated encryption.<a href="#section-16.8-2.3.1" class="pilcrow">¶</a></p>
 </li>
           <li id="section-16.8-2.4">
-            <p id="section-16.8-2.4.1">In the target environments (ex: RATS), the performance penalty of using authenticated encryption is minor compared the other cryptographic operations already in use in those environments.
-Reuse of cryptographic algorithms compatible with existing profiles and cipher suites was considered more important than the performance gain of using unauthenticated encryption.<a href="#section-16.8-2.4.1" class="pilcrow">¶</a></p>
-</li>
-          <li id="section-16.8-2.5">
-            <p id="section-16.8-2.5.1">If desired by the community, it is possible to add an unauthenticated encryption mode (with appropriate guidance) as a future extension.<a href="#section-16.8-2.5.1" class="pilcrow">¶</a></p>
+            <p id="section-16.8-2.4.1">If desired by the community, it is possible to add an unauthenticated encryption mode (with appropriate guidance) as a future extension.<a href="#section-16.8-2.4.1" class="pilcrow">¶</a></p>
 </li>
         </ol>
 </section>
