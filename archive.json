@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-01T12:49:58.115798+00:00",
+  "timestamp": "2026-12-03T22:41:15.858784+00:00",
   "repo": "ietf-wg-spice/draft-ietf-spice-sd-cwt",
   "labels": [
     {
@@ -23131,7 +23131,7 @@
       "labels": [],
       "body": "Section 2 currently defines disclosures by their transport location and leaves the presented claims map ambiguous. Define the disclosure encoding independently of transport, describe map and array redaction representations, and identify the Presented Disclosed Claims Set as the payload map before disclosure processing.\n\nPreserves the existing `[salt, value, key]` order, byte-string encoding, decoy form, and encrypted-disclosure transport from [draft-09](https://www.ietf.org/archive/id/draft-ietf-spice-sd-cwt-09.txt) and current main CDDL. This is an editorial change to five definitions in one file.\n\nValidation:\n- `git diff --check` passed.\n- Kramdown conversion and xml2rfc text/HTML rendering passed; warnings also occur on unchanged main. Reviewed the rendered terminology and resolved references.\n- Executed exact-byte disclosure checks against [Python implementation 3054dd7](https://github.com/tradeverifyd/sd-cwt/blob/3054dd7670724930704d0a695e6ec960e29b33c3/src/sd_cwt/redaction.py) (map) and [JavaScript implementation 1ed5ebe](https://github.com/tradeverifyd/sd-cwt-js/blob/1ed5ebeb628fcea96cf92e6c35f73a954252f40d/src/sd-cwt.js) (map and array); passed. Also checked the repository example generator and CDDL.\n\nCloses #305.\n",
       "createdAt": "2026-11-30T18:22:45Z",
-      "updatedAt": "2026-11-30T18:22:47Z",
+      "updatedAt": "2026-12-02T14:21:26Z",
       "baseRepository": "ietf-wg-spice/draft-ietf-spice-sd-cwt",
       "baseRefName": "main",
       "baseRefOid": "81e87de2ef59b18bc043959a64e2d30cb174aae2",
@@ -23143,7 +23143,141 @@
       "mergedBy": null,
       "mergeCommit": null,
       "comments": [],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOMm_Q2s8AAAABbrXlLA",
+          "commit": {
+            "abbreviatedOid": "7f8251b"
+          },
+          "author": "rohanmahy",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-02T14:06:48Z",
+          "updatedAt": "2026-12-02T14:06:48Z",
+          "comments": [
+            {
+              "originalPosition": 6,
+              "body": "I think this is too detailed for a definition.  @OR13 what do you think about this:\n\n\n```suggestion\n: A disclosure encoded as a CBOR byte string containing a CBOR array for a map entry or array element (see {{blinded-claims}}) or a decoy (see {{decoys}}).\n```",
+              "createdAt": "2026-12-02T14:06:48Z",
+              "updatedAt": "2026-12-02T14:06:48Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOMm_Q2s8AAAABbrbh6g",
+          "commit": {
+            "abbreviatedOid": "7f8251b"
+          },
+          "author": "rohanmahy",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-02T14:10:41Z",
+          "updatedAt": "2026-12-02T14:10:41Z",
+          "comments": [
+            {
+              "originalPosition": 7,
+              "body": "```suggestion\nPlaintext disclosures are carried in the `sd_claims` unprotected header parameter; encrypted disclosures are carried in the `sd_aead_encrypted_claims` unprotected header parameter as described in {{encrypted-disclosures}}.\n```",
+              "createdAt": "2026-12-02T14:10:41Z",
+              "updatedAt": "2026-12-02T14:10:41Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOMm_Q2s8AAAABbrhcNA",
+          "commit": {
+            "abbreviatedOid": "7f8251b"
+          },
+          "author": "rohanmahy",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-02T14:16:13Z",
+          "updatedAt": "2026-12-02T14:16:14Z",
+          "comments": [
+            {
+              "originalPosition": 15,
+              "body": "The think the old definition is clearer\n\n\n```suggestion\n: Any Redacted Claim Key or Redacted Claim Element that has been replaced in the\nCWT payload by a Redacted Claim Hash.\n```",
+              "createdAt": "2026-12-02T14:16:14Z",
+              "updatedAt": "2026-12-02T14:16:14Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOMm_Q2s8AAAABbri_RQ",
+          "commit": {
+            "abbreviatedOid": "7f8251b"
+          },
+          "author": "rohanmahy",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-02T14:17:45Z",
+          "updatedAt": "2026-12-02T14:17:45Z",
+          "comments": [
+            {
+              "originalPosition": 22,
+              "body": "The think the old definition is clearer\n\n\n```suggestion\n: The hash of an element redacted from an array data structure.\n```",
+              "createdAt": "2026-12-02T14:17:45Z",
+              "updatedAt": "2026-12-02T14:17:45Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOMm_Q2s8AAAABbrkPnA",
+          "commit": {
+            "abbreviatedOid": "7f8251b"
+          },
+          "author": "rohanmahy",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-02T14:18:57Z",
+          "updatedAt": "2026-12-02T14:18:57Z",
+          "comments": [
+            {
+              "originalPosition": 26,
+              "body": "The think the old definition is clearer\n\n\n```suggestion\n: he hash of an element redacted from an array data structure.\n```",
+              "createdAt": "2026-12-02T14:18:57Z",
+              "updatedAt": "2026-12-02T14:18:57Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOMm_Q2s8AAAABbrlGMA",
+          "commit": {
+            "abbreviatedOid": "7f8251b"
+          },
+          "author": "rohanmahy",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-02T14:19:47Z",
+          "updatedAt": "2026-12-02T14:19:47Z",
+          "comments": [
+            {
+              "originalPosition": 32,
+              "body": "The think the old definition is clearer. The reader has seen no examples yet and does not even know the names of SD-CWT headers and tags yet.\n\n```suggestion\n: The CBOR map containing zero or more Redacted Claim Keys or Redacted Claim Elements.\n```",
+              "createdAt": "2026-12-02T14:19:47Z",
+              "updatedAt": "2026-12-02T14:21:14Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOMm_Q2s8AAAABbrm1MA",
+          "commit": {
+            "abbreviatedOid": "7f8251b"
+          },
+          "author": "rohanmahy",
+          "authorAssociation": "COLLABORATOR",
+          "state": "CHANGES_REQUESTED",
+          "body": "",
+          "createdAt": "2026-12-02T14:21:26Z",
+          "updatedAt": "2026-12-02T14:21:26Z",
+          "comments": []
+        }
+      ]
     }
   ]
 }
