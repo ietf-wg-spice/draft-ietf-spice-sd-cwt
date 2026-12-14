@@ -202,7 +202,7 @@ Non-redacted Claim:
 : A claim that was not replaced by the Issuer with a Redacted Claim Hash in the SD-CWT.
 
 Redacted Claim Key:
-: The hash of an element redacted from an array data structure.
+: The hash of a claim redacted from a map data structure.
 
 Redacted Claim Element:
 : he hash of an element redacted from an array data structure.
