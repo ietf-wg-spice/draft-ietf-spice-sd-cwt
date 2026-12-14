@@ -188,7 +188,8 @@ Verifier:
 : An entity that validates a Partial or Full Disclosure by a Holder.
 
 Salted Disclosed Claim:
-: A salted claim included in the unprotected header of an SD-CWT.
+: A disclosure encoded as a CBOR byte string containing a CBOR array for a map entry or array element (see {{blinded-claims}}), or a decoy (see {{decoys}}).
+Plaintext disclosures are carried in the `sd_claims` unprotected header parameter; encrypted disclosures are carried in the `sd_aead_encrypted_claims` unprotected header parameter as described in {{encrypted-disclosures}}.
 
 Redacted Claim Hash:
 : A hash digest of a Salted Disclosed Claim.
