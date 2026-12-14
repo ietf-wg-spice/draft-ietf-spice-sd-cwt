@@ -205,7 +205,7 @@ Redacted Claim Key:
 : The hash of a claim redacted from a map data structure.
 
 Redacted Claim Element:
-: he hash of an element redacted from an array data structure.
+: The hash of an element redacted from an array data structure.
 
 Presented Disclosed Claims Set:
 : The CBOR map containing zero or more Redacted Claim Keys or Redacted Claim Elements.
