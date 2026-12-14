@@ -5,11 +5,11 @@
 Secure Patterns for Internet CrEdentials                      M. Prorock
 Internet-Draft                                                  mesur.io
 Intended status: Standards Track                               O. Steele
-Expires: 3 June 2027                                        Tradeverifyd
+Expires: 17 June 2027                                       Tradeverifyd
                                                              H. Birkholz
                                                           Fraunhofer SIT
                                                                  R. Mahy
-                                                        30 November 2026
+                                                        14 December 2026
 
 
              Selective Disclosure CBOR Web Tokens (SD-CWT)
@@ -55,7 +55,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 3 June 2027.
+   This Internet-Draft will expire on 17 June 2027.
 
 Copyright Notice
 
@@ -309,8 +309,12 @@ Issuer                           Holder                         Verifier
    Verifier:  An entity that validates a Partial or Full Disclosure by a
       Holder.
 
-   Salted Disclosed Claim:  A salted claim included in the unprotected
-      header of an SD-CWT.
+   Salted Disclosed Claim:  A disclosure encoded as a CBOR byte string
+      containing a CBOR array for a map entry or array element (see
+      Section 4.1), or a decoy (see Section 10).  Plaintext disclosures
+      are carried in the sd_claims unprotected header parameter;
+      encrypted disclosures are carried in the sd_aead_encrypted_claims
+      unprotected header parameter as described in Section 12.
 
    Redacted Claim Hash:  A hash digest of a Salted Disclosed Claim.
 
@@ -3084,9 +3088,9 @@ Issuer                           Holder                         Verifier
    [I-D.draft-ietf-oauth-sd-jwt-vc]
               Terbu, O., Fett, D., and B. Campbell, "SD-JWT-based
               Verifiable Digital Credentials (SD-JWT VC)", Work in
-              Progress, Internet-Draft, draft-ietf-oauth-sd-jwt-vc-27,
-              16 November 2026, <https://datatracker.ietf.org/doc/html/
-              draft-ietf-oauth-sd-jwt-vc-27>.
+              Progress, Internet-Draft, draft-ietf-oauth-sd-jwt-vc-28,
+              30 November 2026, <https://datatracker.ietf.org/doc/html/
+              draft-ietf-oauth-sd-jwt-vc-28>.
 
    [I-D.ietf-cbor-serialization]
               Lundblade, L., "CBOR Serialization and Determinism", Work
