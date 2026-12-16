@@ -28,3 +28,6 @@ report.xml
 !requirements.txt
 
 /interop/__pycache__/
+
+# Generated interop run results
+/interop/tests/I=*/
