@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-15T17:27:43.710284+00:00",
+  "timestamp": "2026-12-17T03:48:31.533984+00:00",
   "repo": "ietf-wg-spice/draft-ietf-spice-sd-cwt",
   "labels": [
     {
@@ -23353,6 +23353,34 @@
           "comments": []
         }
       ]
+    },
+    {
+      "number": 307,
+      "id": "PR_kwDOMm_Q2s8AAAABXgzfFA",
+      "title": "Ignore generated interop run results",
+      "url": "https://github.com/ietf-wg-spice/draft-ietf-spice-sd-cwt/pull/307",
+      "state": "MERGED",
+      "author": "OR13",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Interop runners write timestamped outputs under interop/tests/I=\u2026 directories. Ignore those generated directories so logs and result files stay out of Git. Verified with git check-ignore that generated results match and test case sources do not.",
+      "createdAt": "2026-12-16T19:48:11Z",
+      "updatedAt": "2026-12-16T19:50:23Z",
+      "baseRepository": "ietf-wg-spice/draft-ietf-spice-sd-cwt",
+      "baseRefName": "main",
+      "baseRefOid": "5d1bc4f34fad1c386229fdd86312350cf8e9109f",
+      "headRepository": "ietf-wg-spice/draft-ietf-spice-sd-cwt",
+      "headRefName": "ignore-interop-run-results",
+      "headRefOid": "fb2ddb7811fc338ff4d58f2628c5716dbb78950a",
+      "closedAt": "2026-12-16T19:50:23Z",
+      "mergedAt": "2026-12-16T19:50:23Z",
+      "mergedBy": "OR13",
+      "mergeCommit": {
+        "oid": "14d1020894fd29d2dfb45bce01596994079c8f1a"
+      },
+      "comments": [],
+      "reviews": []
     }
   ]
 }
